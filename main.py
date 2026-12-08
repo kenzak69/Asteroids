@@ -6,6 +6,7 @@ from asteroidfield import AsteroidField
 from constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from logger import log_event, log_state
 from player import Player
+from shot import Shot
 
 def main() -> None:
     pygame.init()
@@ -15,8 +16,10 @@ def main() -> None:
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
 
     Asteroid.containers = (asteroids, updatable, drawable)
+    Shot.containers = (shots, updatable, drawable)
     AsteroidField.containers = updatable
     asteroid_field = AsteroidField()
 
@@ -42,13 +45,13 @@ def main() -> None:
                 sys.exit()
 
         screen.fill("black")
-        
+
         for obj in drawable:
             obj.draw(screen)
         
         pygame.display.flip()
 
-        # limit the framerate to 60 FPS
+         # limit the framerate to 60 FPS
         dt = clock.tick(60) / 1000
 
 
